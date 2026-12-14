@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The interval $\\{1,\\ldots,N\\}$ includes both endpoints.",
+      "id": "finite-interval",
+      "lean_fragment": "((Finset.Icc 1 N).powerset.filter",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $A$ of integers is a Sidon set if the sums $a+b$ over pairs $a,b\\in A$ with $a\\le b$ are pairwise distinct. This includes pairs with $a=b$.",
+      "id": "sidon-pairs",
+      "lean_fragment": "∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $N$, let $h(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$.",
+      "id": "extremal-cardinality",
+      "lean_fragment": "let h : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun A : Finset ℕ =>\n    ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\varepsilon>0$",
+      "id": "positive-exponent",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are a real $C_\\varepsilon\\ge0$ and a positive integer $N_\\varepsilon$",
+      "id": "dependent-witnesses",
+      "lean_fragment": "∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使每个满足 $N\\ge N_\\varepsilon$ 的整数 $N$ 都有",
+      "id": "whole-tail",
+      "lean_fragment": "0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|h(N)-\\sqrt N\\bigr|\\le C_\\varepsilon N^\\varepsilon?",
+      "id": "two-sided-error",
+      "lean_fragment": "|(h N : ℝ) - Real.sqrt (N : ℝ)| ≤ C * (N : ℝ) ^ ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is $h(N)=\\sqrt N+O_\\varepsilon(N^\\varepsilon)$ for every $\\varepsilon>0$ as $N\\to\\infty$?",
+      "id": "big-oh-form",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n    |(h N : ℝ) - Real.sqrt (N : ℝ)| ≤ C * (N : ℝ) ^ ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-797c96c178e41da833addb21f332422c53048d07",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement defines the maximum over finite subsets by uniqueness of unordered sums with repetition. It makes the exponent-dependent constant and threshold explicit and expresses the error in both directions.",
+      "credit": "Paul Erdős stated the arbitrary positive power conjecture in the 1989 paper and restated it in 1994. He credited Pál Turán jointly for the older bounded-error conjecture. Thomas F. Bloom and the Formal Conjectures authors recorded the modern statement and its Lean formulation.",
+      "motivation": "The largest Sidon set in an interval grows on the square-root scale. This conjecture asks how closely the maximum follows that scale as the interval grows.",
+      "statement": "For each positive integer $N$, let $h(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$. Is it true that for every real $\\varepsilon>0$ there are a real $C_\\varepsilon\\ge0$ and a positive integer $N_\\varepsilon$ such that for every integer $N$ satisfying $N\\ge N_\\varepsilon$,\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C_\\varepsilon N^\\varepsilon?\n$$\nEquivalently, is $h(N)=\\sqrt N+O_\\varepsilon(N^\\varepsilon)$ for every $\\varepsilon>0$ as $N\\to\\infty$?",
+      "title": "Arbitrary positive power error for the maximum size of a finite Sidon set (Erdős Problem 30)"
+    },
+    "zh": {
+      "contribution": "Lean 目标以允许重复取项的无序和唯一性定义可行子集，取这些子集的最大基数。它明确量化随指数选取的常数和阈值，并以绝对值表达双向误差。",
+      "credit": "保罗·埃尔德什于一九八九年刊文提出任意正幂误差猜想，并于一九九四年重述。他将更早的常数误差猜想与帕尔·图兰共同归功。托马斯·布卢姆和 Formal Conjectures 作者组分别记录了现代题面和 Lean 表述。",
+      "motivation": "区间中西东集的最大基数随区间长度按平方根尺度增长。这项猜想问，区间增长时，极值能在多小的误差内贴近这个尺度。",
+      "statement": "对每个正整数 $N$，令 $h(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东子集所能达到的最大基数。对每个实数 $\\varepsilon>0$，是否存在实数 $C_\\varepsilon\\ge0$ 和正整数 $N_\\varepsilon$，使每个满足 $N\\ge N_\\varepsilon$ 的整数 $N$ 都有\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C_\\varepsilon N^\\varepsilon?\n$$\n等价地，当 $N\\to\\infty$ 时，是否对每个 $\\varepsilon>0$ 都有 $h(N)=\\sqrt N+O_\\varepsilon(N^\\varepsilon)$？",
+      "title": "有限西东集的最大基数与平方根之差能否由任意正幂控制（埃尔德什第 30 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201708-F9A2-FiniteSidonMaximumHasArbitraryPositivePowerError",
+  "review_scope": {
+    "boundary_cases": "区间两端均纳入枚举，允许相同元素形成对角和。对每个正阈值都包含恰等于阈值的项，增大阈值可吸收任意有限个初值。零指数在正性前提之外。Lean 的有限极值在零长度处仍有定义。",
+    "correspondence": {
+      "conclusion": "西东极值与实平方根之差的绝对值至多为该指数对应的比较常数乘以实幂，因而同时控制上偏差和下偏差。",
+      "correspondence": "原刊的至多两项和经补零成为标准二项和。平移和删零在两个方向给出 A₂(n)=h(n+1)−1。同一 n 的 A₂(n) 与 h(n) 差至多一，故可以互相转移双向尾部界。以半指数应用大 O 得到小 o，反向由趋零直接得到大 O。",
+      "definitions": "冻结稿取含端点的正整数区间内的标准 Sidon 极值，允许相同项出现在一对中。Lean 用无序对的等和唯一性过滤所有子集，再取基数的有限上确界。",
+      "hypotheses": "任取一个正实指数。比较常数须为非负实数，起始阈值须为正自然数，尾部的自然数变量须达到该阈值。",
+      "reviewer": "site-review--P9aaf5S2V1F-kxcgIn-Cz-ZEBDTonHpemAL7KD2-Ks",
+      "scope": "审查对象是式（14′）、式（3）和 erdos_30 所对应的完整猜想。式（14）和 O_one 记录较强问题，历史上界以及 Hou 与 Zhao 的定理记录部分进展。",
+      "source_statement": "Erdős 在 1989 年印本第 136 页式（14′）提出每个正指数的双侧大 O 误差。在 1994 年印本第 264 页第 1.6 节式（3）重述为每个正指数的小 o 误差。"
+    },
+    "dependencies": "冻结定义静态使用 Mathlib 中的有限自然数区间、幂集、过滤、基数上确界及实数运算。固定上游 erdos_30 提供范围对照。题仓 CI 负责正式 elaboration 和准入。",
+    "domains": "区间参数和集合基数取自然数。题面取正区间长度，目标中的正阈值保证参与误差界的区间长度为正。指数、比较常数、平方根、绝对值及幂所在的数域均为实数。",
+    "nonvacuity": "每个区间有空子集，正长度区间还含满足条件的单点。正指数集合包含任意小的正实数，每个有限阈值及其后都有无穷多个自然数需要满足误差界。",
+    "preparer": "site-publication-797c96c178e41da833addb21f332422c53048d07",
+    "reviewer": "site-review--P9aaf5S2V1F-kxcgIn-Cz-ZEBDTonHpemAL7KD2-Ks",
+    "source_sha256": "41e222a54508d2b77aa924e0a50235fa0e4afe3562b1fcc89c59cee4773836e0",
+    "target_digest": "ee7175cb8aa5b434cceae51e05a453c8004f9f3f17a0063e4dfda8bba41e7541"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 5, printed pages 135–136 (PDF pages 4–5). The extremal function is defined on page 135. The bounded-error conjecture is equation (14) and the weaker conjecture is equation (14′).",
+    "path": "README.md",
+    "prior_credit": "Erdős explicitly posed the weaker two-sided estimate in 1989 and restated it in the equivalent little-oh form for every positive exponent in 1994. For the 1989 definition, inserting a zero converts the permitted sums to two-term sums with repetition, up to a shift of one in interval length and cardinality. Erdős credits Turán jointly for the older bounded-error conjecture. Bloom and the Formal Conjectures authors record the modern wording and Lean formulation.",
+    "revision": "797c96c178e41da833addb21f332422c53048d07",
+    "sha256": "41e222a54508d2b77aa924e0a50235fa0e4afe3562b1fcc89c59cee4773836e0"
+  },
+  "source_digest": "41e222a54508d2b77aa924e0a50235fa0e4afe3562b1fcc89c59cee4773836e0",
+  "sources": {
+    "README.md": {
+      "sha256": "41e222a54508d2b77aa924e0a50235fa0e4afe3562b1fcc89c59cee4773836e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun A : Finset ℕ =>\n    ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, ∀ d ∈ A,\n      a + b = c + d → (a = c ∧ b = d) ∨ (a = d ∧ b = c))).sup Finset.card\n∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n    |(h N : ℝ) - Real.sqrt (N : ℝ)| ≤ C * (N : ℝ) ^ ε\n)\n",
+    "state": "preparing",
+    "target_digest": "ee7175cb8aa5b434cceae51e05a453c8004f9f3f17a0063e4dfda8bba41e7541"
+  },
+  "target_id": "proposition"
+}
