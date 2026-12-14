@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201708-F9A2-FiniteSidonMaximumHasArbitraryPositivePowerError",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ee7175cb8aa5b434cceae51e05a453c8004f9f3f17a0063e4dfda8bba41e7541",
+      "source": {
+        "revision": "fa9ee501b4e1a58beac003412e744ee43b8d49a8",
+        "path": "README.md",
+        "sha256": "71ae97a1735a31092f966e6d39511c63ac965a1a1337f8701e4da0919cbfc7d8",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed pages 135–136 (PDF pages 4–5). The extremal function is defined on page 135. The bounded-error conjecture is equation (14) and the weaker conjecture is equation (14′).",
+        "prior_credit": "Erdős explicitly posed the weaker two-sided estimate in 1989 and restated it in the equivalent little-oh form for every positive exponent in 1994. For the 1989 definition, inserting a zero converts the permitted sums to two-term sums with repetition, up to a shift of one in interval length and cardinality. Erdős credits Turán jointly for the older bounded-error conjecture. Bloom and the Formal Conjectures authors record the modern wording and Lean formulation."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $h(N)$ be the largest cardinality of a Sidon subset of $\\{1,\\ldots,N\\}$. Is it true that for every real $\\varepsilon>0$ there are a real $C_\\varepsilon\\ge0$ and a positive integer $N_\\varepsilon$ such that for every integer $N$ satisfying $N\\ge N_\\varepsilon$,\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C_\\varepsilon N^\\varepsilon?\n$$\nEquivalently, is $h(N)=\\sqrt N+O_\\varepsilon(N^\\varepsilon)$ for every $\\varepsilon>0$ as $N\\to\\infty$?",
+          "title": "Arbitrary positive power error for the maximum size of a finite Sidon set (Erdős Problem 30)",
+          "value": "This proposition fixes the rate at which the maximum approaches the square-root scale from either side. The constant and threshold may depend on the exponent."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $h(N)$ 为 $\\{1,\\ldots,N\\}$ 的西东子集所能达到的最大基数。对每个实数 $\\varepsilon>0$，是否存在实数 $C_\\varepsilon\\ge0$ 和正整数 $N_\\varepsilon$，使每个满足 $N\\ge N_\\varepsilon$ 的整数 $N$ 都有\n$$\n\\bigl|h(N)-\\sqrt N\\bigr|\\le C_\\varepsilon N^\\varepsilon?\n$$\n等价地，当 $N\\to\\infty$ 时，是否对每个 $\\varepsilon>0$ 都有 $h(N)=\\sqrt N+O_\\varepsilon(N^\\varepsilon)$？",
+          "title": "有限西东集的最大基数与平方根之差能否由任意正幂控制（埃尔德什第 30 题）",
+          "value": "这个命题精确约束极值相对于平方根的双向误差。比较常数和起始阈值都可以依赖指数。"
+        }
+      }
+    }
+  }
 }
